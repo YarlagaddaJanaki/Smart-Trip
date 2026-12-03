@@ -22,11 +22,14 @@ exports.register = async (req, res) => {
         User.findByEmail(email, async (err, results) => {
 
             if (err) {
-                return res.status(500).json({
-                    success: false,
-                    message: "Database error."
-                });
-            }
+    console.error("LOGIN DATABASE ERROR:", err);
+
+    return res.status(500).json({
+        success: false,
+        message: "Database error.",
+        error: err.message
+    });
+}
 
             if (results.length > 0) {
                 return res.status(409).json({
@@ -76,6 +79,8 @@ exports.register = async (req, res) => {
 };
 // Login User
 exports.login = (req, res) => {
+    console.log("LOGIN API CALLED");
+console.log("Request body:", req.body);
 
     const { email, password } = req.body;
 

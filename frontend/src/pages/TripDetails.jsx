@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import MapView from "../components/MapView";
 import "./TripDetails.css";
 import { useEffect, useState } from "react";
+import Chatbot from "../components/Chatbot";
 
 function TripDetails() {
   const location = useLocation();
@@ -307,6 +308,12 @@ useEffect(() => {
           <p>Travel thoughtfully. Support local communities. Leave room for wonder.</p>
         </footer>
       </div>
+      <Chatbot
+    tripContext={{
+        trip: trip,
+        itinerary: itinerary
+    }}
+/>
     </main>
   );
 }

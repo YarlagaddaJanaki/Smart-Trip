@@ -1,0 +1,157 @@
+.chatbot-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+}
+
+/* Floating button */
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: #193b30;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Chat window */
+
+.chatbot-window {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+
+    width: 350px;
+    height: 500px;
+
+    min-width: 300px;
+    min-height: 350px;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+
+    resize: both;
+}
+
+/* Header */
+
+.chatbot-header {
+    background-color: #193b30;
+    color: white;
+    padding: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.chatbot-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Messages area */
+
+.chatbot-messages {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+/* Input section */
+.chatbot-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+
+    background: white;
+    border-top: 1px solid #eee;
+
+    flex-shrink: 0;
+}
+
+.chatbot-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+.chatbot-input button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: #193b30;
+    color: white;
+    cursor: pointer;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .chatbot-window {
+        width: calc(100vw - 30px);
+        right: -10px;
+        height: 420px;
+    }
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message.assistant {
+    align-self: flex-start;
+    background: #e9f0e9;
+    color: #183d32;
+    border-bottom-left-radius: 4px;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #183d32;
+    color: white;
+    border-bottom-right-radius: 4px;
+}

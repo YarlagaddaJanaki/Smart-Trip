@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiCompass, FiHeart, FiLogOut, FiMapPin, FiPlus, FiBookmark, FiStar, FiUser } from "react-icons/fi";
 import dashboardBg from "../assets/dashboard-bg.jpg";
+import Chatbot from "../components/Chatbot";
 
 const destinations = [
   { name: "Amalfi Coast", country: "Italy", tag: "Coastal escape", image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85" },
@@ -53,6 +54,8 @@ function Dashboard() {
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10"><div className="mb-6 flex items-end justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#da704c]">Curated for you</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Find your next horizon</h2></div><button onClick={() => navigate("/create-trip")} className="hidden items-center gap-2 text-sm font-semibold text-[#183d32] sm:flex">See all inspiration <FiArrowUpRight /></button></div><div className="grid gap-4 md:grid-cols-3">{destinations.map((destination) => <button key={destination.name} onClick={() => navigate("/create-trip")} className="group relative min-h-[265px] overflow-hidden rounded-2xl text-left"><img src={destination.image} alt={`${destination.name}, ${destination.country}`} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#102e26]/85 via-[#102e26]/10 to-transparent" /><div className="absolute bottom-5 left-5 text-white"><p className="mb-1 text-xs font-medium uppercase tracking-widest text-white/70">{destination.tag}</p><h3 className="text-2xl font-semibold">{destination.name}</h3><p className="mt-1 flex items-center gap-1 text-sm text-white/80"><FiMapPin size={13} /> {destination.country}</p></div><span className="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-[#183d32] opacity-0 transition group-hover:opacity-100"><FiArrowUpRight /></span></button>)}</div></section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10"><div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#e9f0e9] p-7 sm:p-10 md:flex-row md:items-center"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-[#da704c]">Your travel workspace</p><h2 className="mt-2 text-2xl font-semibold">Ready when inspiration strikes.</h2><p className="mt-2 max-w-md text-sm leading-6 text-[#64716a]">Build an itinerary, save your favorite routes, and keep every detail in one beautiful place.</p></div><div className="flex gap-3"><button onClick={() => navigate("/create-trip")} className="flex items-center gap-2 rounded-full bg-[#183d32] px-5 py-3 text-sm font-semibold text-white"><FiPlus /> Start planning</button><button onClick={() => navigate("/saved-trips")} className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#183d32]"><FiBookmark className="mr-2 inline" /> Saved trips</button></div></div></section>
+    
+    <Chatbot />
     </main>
   );
 }

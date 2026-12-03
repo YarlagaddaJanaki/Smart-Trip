@@ -1,21 +1,27 @@
-const mysql = require("mysql2");
-require("dotenv").config();
+const { Pool } = require("pg");
+const path = require("path");
 
-const connection = mysql.createConnection({
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
+require("dotenv").config({
+    path: path.resolve(__dirname, "../.env")
 });
+console.log("DB config folder:", __dirname);
+console.log("Expected env path:", path.resolve(__dirname, "../.env"));
+console.log("DATABASE_URL loaded:", Boolean(process.env.DATABASE_URL));
 
-connection.connect((err) => {
-    if (err) {
-        console.error("Database Connection Failed:", err.message);
-        return;
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
     }
-
-    console.log("✅ MySQL Connected Successfully");
 });
 
-module.exports = connection;
+pool.connect()
+    .then((client) => {
+        console.log("✅ PostgreSQL Connected Successfully");
+        client.release();
+    })
+    .catch((err) => {
+        console.error("❌ PostgreSQL Connection Failed:", err);
+    });
+
+module.exports = pool;
